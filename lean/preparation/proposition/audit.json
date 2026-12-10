@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak inequalities retain k = 4 and n = k. The lower bounds exclude zero, so the integer wording and the natural-number Lean representation have identical eligible values.",
+      "clause": "permutation-and-index-domains",
+      "conclusion": "The frozen statement applies to every eligible k and every pair in S₄. Permutation and index restrictions are hypotheses on that classification.",
+      "definitions": "The paper’s positive integers in the eligible range are represented by Nat. The paper’s S₄ is represented by lists satisfying Perm [1, 2, 3, 4].",
+      "dependencies": "List.Perm and List.range' are Mathlib list constructions. The fixed target needs no hypothesis on unbounded or repeated pattern entries.",
+      "hypotheses": "Both pattern permutation hypotheses are explicit in wishpool_target_prop. The lower bound on n is explicit in RotationWilf.equivalent, and 4 ≤ k is explicit in the target.",
+      "nonvacuity": "The list [1, 2, 3, 4] witnesses the pattern domain and n = k witnesses the size domain for each eligible k.",
+      "quantifiers": "The outer quantifier chooses k and then both patterns independently. Under that fixed k, the count condition ranges over every natural number n with k ≤ n.",
+      "scope_and_credit": "Section 1 defines positive integer sizes and linear permutations. The pattern length and lower bound k ≥ 4 come from the authors’ Open Question 6.1 on p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first rotation has an empty moved prefix and is p itself. The last selected offset is k − 1, and at n = k every cyclic shift is included.",
+      "clause": "positive-rotations",
+      "conclusion": "For each eligible offset, the same pattern q must be absent in the rotated list. The conjunction preserves the linear permutation condition on the unrotated input.",
+      "definitions": "List.range' 1 n lists the entries one through n, and List.rotate moves the first i entries to the end. The source formula starts at entry i in one-based notation.",
+      "dependencies": "The definition uses List.rotate on a fixed linear permutation and the negation of RotationWilf.occurs on each resulting list.",
+      "hypotheses": "The membership condition p.Perm (List.range' 1 n) fixes the length of the permutation to n. The target’s k ≤ n ensures that all selected offsets precede n.",
+      "nonvacuity": "The positive range k ≥ 4 gives real rotation tests. In particular offset zero is selected, and the identity ordering of one through n supplies a linear permutation to test.",
+      "quantifiers": "The paper rotation number i runs from one through n. The first k such rotations correspond to offsets zero through k − 1 in the Lean universal quantifier.",
+      "scope_and_credit": "Section 1, pp. 2–3 defines the positive rotations and the common-pattern restriction. Its notation distinguishes the linear permutation set from the circular quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values at ranks zero or above four are immaterial because q contains only ranks one through four. At length four the only potential witness sublist uses all four positions.",
+      "clause": "classical-occurrence",
+      "conclusion": "Each ordered subsequence with pattern q determines the witness by ranking its entries. Conversely the strictly increasing witness paired with Sublist gives those relative-order positions.",
+      "definitions": "For q in S₄ the maximum rank m is four. The adjacent inequalities imply strict increase across ranks 1 to 4, and q.map values in p preserves the order of the selected positions.",
+      "dependencies": "The occurrence definition uses List.foldr max, Nat comparisons and List.Sublist. The supplied proof adapter equates it to the upstream classical predicate via the empty arrow list.",
+      "hypotheses": "The Perm hypothesis gives each of the four ranks exactly once. The ambient p is a rotation of a permutation, so its entries are distinct and the relative rank is defined.",
+      "nonvacuity": "For p = q, the identity assignment of ranks yields a witness and a reflexive sublist. Requiring the four rank values to lie in p follows from that sublist in any occurrence.",
+      "quantifiers": "The paper existentially selects four increasing positions for a pattern occurrence. Lean existentially selects the values of the four ranks and requires their pattern-ordered list to be a sublist.",
+      "scope_and_credit": "Section 1, p. 1 defines classical pattern containment by a relative-order subsequence. The frozen target specializes that definition to length four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at n = k the counted objects are linear permutations. Section 1 relates their count to the circular count by a factor n, so quotienting would change the definition.",
+      "clause": "common-avoidance-and-counts",
+      "conclusion": "The set and cardinality agree with the common-pattern specialization of the paper’s S_n^(k). The count is taken over lists themselves, including different starting positions.",
+      "definitions": "RotationWilf.avoiders defines the set of linear permutations with no occurrence of q in each tested rotation, and Set.ncard gives its finite cardinality a(n,k;q).",
+      "dependencies": "The definition depends on exact permutations, positive list rotations, occurrence negation and Set.ncard. The notation a(n,k;q) abbreviates this cardinality in the frozen manuscript.",
+      "hypotheses": "All rotations use the same q in S₄. The domain n ≥ k ≥ 4 guarantees that the first k positive rotations exist for every counted permutation.",
+      "nonvacuity": "Each avoider set is a subset of the finite list of permutations of [n]. The cardinality is well-defined even for an empty avoider set.",
+      "quantifiers": "At fixed n and k, membership is tested for each linear permutation p and every offset less than k. The equality of counts is then tested for all n at least k.",
+      "scope_and_credit": "Section 1, pp. 2–3 defines the ordered list of restrictions and its common-pattern specialization. Question 6.2 separately counts a chain of rotated patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum n = k is part of the sequence, and the formula has no upper cutoff. The tabulated values for k = 2 and k = 3 are background for the question.",
+      "clause": "fixed-k-wilf-equivalence",
+      "conclusion": "The left side of the final biconditional asserts equality of both count sequences on the entire range n ≥ k, as required by the paper’s convention on Wilf-equivalence.",
+      "definitions": "RotationWilf.equivalent is exact equality between the two natural cardinalities for each eligible n, with the same k used to form both avoidance sets.",
+      "dependencies": "The definition compares the ncard of the two RotationWilf.avoiders sets. It depends neither on choosing one enumerated value of n nor on an extra bijection hypothesis.",
+      "hypotheses": "The bound k ≤ n is attached to every compared size. The enclosing target supplies the fixed k ≥ 4 and the two length-four permutation hypotheses.",
+      "nonvacuity": "Every fixed k has a comparison at n = k and all larger sizes. On the diagonal q = s each comparison follows from reflexivity of equality.",
+      "quantifiers": "After fixing k and the pair q,s, the universal variable is n. In particular an equality at a single permutation size does not witness the Wilf-equivalence predicate.",
+      "scope_and_credit": "Section 1 explains Wilf-equivalence by equal counting sequences in the relevant family. Section 6 applies that convention to the common-pattern sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Some symmetry images of a pattern coincide, so the orbit set can have size two or four. Both cases occur in Table 1 and the Lean set treats each element once.",
+      "clause": "complement-reverse-classification",
+      "conclusion": "Theorem 2.5 implies each orbit stays within a Wilf class. Table 1 lists eight pairwise distinct orbits covering S₄, so precisely eight Wilf classes is equivalent to no merging of distinct orbits.",
+      "definitions": "Definition 2.3 specializes to value complement 5 − qᵢ and positional reverse q₅₋ᵢ. These commuting involutions generate the identity, complement, reverse and their composition.",
+      "dependencies": "Definition 2.3, Theorem 2.5 and Table 1 justify the reformulation. The named TrureTuring result at the pinned commit is cited for the complete positive direction of the requested proposition.",
+      "hypotheses": "The positional index is one through four and each list value lies in one through four. Thus natural subtraction in q.map (fun x => 5 − x) agrees with the stated complement.",
+      "nonvacuity": "The four transformations preserve membership in S₄, and the identity always places q in its own orbit. Table 1 shows eight actual nonempty orbits.",
+      "quantifiers": "For each k ≥ 4 and all q,s in S₄, the two directions link equality for every n ≥ k to orbit membership of s. The variables q and s are independent.",
+      "scope_and_credit": "Open Question 6.1 is the authors’ question on p. 18 after Table 1. The paper proves the symmetry direction and the k = 2 and 3 classifications. TrureTuring supplies the full k ≥ 4 classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01ee5e5a5cef6502cb37929862fc0c3bb6a83bee49e25efbc8c504e43af8bf32",
+  "repository": "lean4human/L4H-20261210-071251-1597-EgeciogluGaiserYinRotationWilfClasses",
+  "reviewer_operation": "site-review-jekqoSH6V5mqzWrZQCY8bgqQkFOBTgob7rx50pigFnE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses anchor every part of the frozen README Original statement and its Definitions and assumptions to the matching frozen Target.lean fragments. They cover linear permutations, positive rotations, classical occurrence, the common avoidance set and its finite count, the effective domains, the fixed-k counting quantifier, and both directions of the orbit equivalence. Theorem 2.5 specialized to a common pattern makes the eight orbits in Table 1 refine the Wilf classes. Since they exhaust S₄, the question whether there are eight Wilf classes is equivalent to asking whether distinct orbits ever merge. This covers the entirety of Open Question 6.1. Question 6.2 on p. 19 asks for exact enumerations with a different pattern at each rotation and is a separate statement.",
+  "source_digest": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ and $k$ are integers with $n\\ge k\\ge4$. Each pattern is a permutation of $\\{1,2,3,4\\}$.",
+      "id": "permutation-and-index-domains",
+      "lean_fragment": "  ∀ k, 4 ≤ k → ∀ q s : List ℕ, q.Perm [1, 2, 3, 4] → s.Perm [1, 2, 3, 4] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ in one-line notation. The $i$th rotation of $p=(p_1,\\ldots,p_n)$ is\n$$\np^{(i)}=(p_i,\\ldots,p_n,p_1,\\ldots,p_{i-1}),\n\\qquad 1\\le i\\le n.\n$$",
+      "id": "positive-rotations",
+      "lean_fragment": "/-- The permutations of [n] whose left shifts by 0 through k - 1 all avoid q. -/\ndef RotationWilf.avoiders (n k : ℕ) (q : List ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i < k, ¬ RotationWilf.occurs q (p.rotate i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a pattern $q\\in S_4$ if it has no four-term subsequence with the same relative order as $q$.",
+      "id": "classical-occurrence",
+      "lean_fragment": "def RotationWilf.occurs (q p : List ℕ) : Prop :=\n  let m := q.foldr max 0\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < m → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ m → values i ∈ p) ∧\n    (q.map values).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n^{(k)}(q)$ consist of the permutations in $S_n$ for which all of $p^{(1)},\\ldots,p^{(k)}$ avoid $q$. Write $a(n,k;q)=|S_n^{(k)}(q)|$.",
+      "id": "common-avoidance-and-counts",
+      "lean_fragment": "def RotationWilf.avoiders (n k : ℕ) (q : List ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i < k, ¬ RotationWilf.occurs q (p.rotate i)}\n\ndef RotationWilf.equivalent (k : ℕ) (q s : List ℕ) : Prop :=\n  ∀ n, k ≤ n → (RotationWilf.avoiders n k q).ncard = (RotationWilf.avoiders n k s).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For fixed $k$, two patterns are Wilf-equivalent if their counts agree for every $n\\ge k$.",
+      "id": "fixed-k-wilf-equivalence",
+      "lean_fragment": "def RotationWilf.equivalent (k : ℕ) (q s : List ℕ) : Prop :=\n  ∀ n, k ≤ n → (RotationWilf.avoiders n k q).ncard = (RotationWilf.avoiders n k s).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For fixed $k$, two patterns are Wilf-equivalent if their counts agree for every $n\\ge k$. Are there exactly eight Wilf classes for every $k\\ge4$? In terms of the complement $(q^c)_i=5-q_i$ and the reverse $(q^r)_i=q_{5-i}$, the target is the following equivalence for every $k\\ge4$ and every $q,s\\in S_4$.\n$$\n\\bigl(\\forall n\\ge k,\\ a(n,k;q)=a(n,k;s)\\bigr)\n\\quad\\Longleftrightarrow\\quad\ns\\in\\{q,q^c,q^r,(q^r)^c\\}.\n$$",
+      "id": "complement-reverse-classification",
+      "lean_fragment": "def RotationWilf.complement (q : List ℕ) : List ℕ :=\n  q.map fun x => 5 - x\n\ndef RotationWilf.orbit (q : List ℕ) : Set (List ℕ) :=\n  {q, RotationWilf.complement q, q.reverse, RotationWilf.complement q.reverse}\n\n/-- Open Question 6.1 in its equivalent complement and reverse orbit formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k, 4 ≤ k → ∀ q s : List ℕ, q.Perm [1, 2, 3, 4] → s.Perm [1, 2, 3, 4] →\n    (RotationWilf.equivalent k q s ↔ s ∈ RotationWilf.orbit q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42bdedc0ca0b54e6cf170e4731fe39d17297300c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the eight-class question as a pairwise classification of exact avoidance counts, using the complement and reversal orbits already identified in the paper.",
+      "credit": "Ömer Eğecioğlu, Collier Gaiser and Mei Yin pose Question 6.1 and establish the symmetry direction in Theorem 2.5. The pinned TrureTuring declaration is the complete formal solution cited separately.",
+      "motivation": "The paper records Open Question 6.1 after Table 1 and asks whether the eight complement–reverse classes persist for every k at least four.",
+      "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ in one-line notation. The $i$th rotation of $p=(p_1,\\ldots,p_n)$ is\n$$\np^{(i)}=(p_i,\\ldots,p_n,p_1,\\ldots,p_{i-1}),\n\\qquad 1\\le i\\le n.\n$$\nA permutation avoids a pattern $q\\in S_4$ if it has no four-term subsequence with the same relative order as $q$. Let $S_n^{(k)}(q)$ consist of the permutations in $S_n$ for which all of $p^{(1)},\\ldots,p^{(k)}$ avoid $q$. Write $a(n,k;q)=|S_n^{(k)}(q)|$.\n\nFor fixed $k$, two patterns are Wilf-equivalent if their counts agree for every $n\\ge k$. Are there exactly eight Wilf classes for every $k\\ge4$? In terms of the complement $(q^c)_i=5-q_i$ and the reverse $(q^r)_i=q_{5-i}$, the target is the following equivalence for every $k\\ge4$ and every $q,s\\in S_4$.\n$$\n\\bigl(\\forall n\\ge k,\\ a(n,k;q)=a(n,k;s)\\bigr)\n\\quad\\Longleftrightarrow\\quad\ns\\in\\{q,q^c,q^r,(q^r)^c\\}.\n$$",
+      "title": "Wilf classes for rotation avoidance of length-four patterns (Eğecioğlu–Gaiser–Yin, Open Question 6.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标把八类问题写成模式两两分类，以有限规避集合的精确计数判定是否同属论文识别的补与逆序轨道。",
+      "credit": "Ömer Eğecioğlu、Collier Gaiser 与 Mei Yin 提出问题 6.1，并在定理 2.5 给出对称性方向。另引固定版本的 TrureTuring 声明作为完整形式化解答。",
+      "motivation": "论文在表 1 后提出开放问题 6.1，询问对每个不小于四的 k，八个补与逆序轨道是否仍给出全部 Wilf 类。",
+      "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的所有置换，用单行记法表示。置换 $p=(p_1,\\ldots,p_n)$ 的第 $i$ 次旋转定义为\n$$\np^{(i)}=(p_i,\\ldots,p_n,p_1,\\ldots,p_{i-1}),\n\\qquad 1\\le i\\le n.\n$$\n若置换中没有与模式 $q\\in S_4$ 相对大小顺序相同的四项子序列，就称该置换规避 $q$。设 $S_n^{(k)}(q)$ 为 $S_n$ 中满足 $p^{(1)},\\ldots,p^{(k)}$ 均规避 $q$ 的置换集合，记 $a(n,k;q)=|S_n^{(k)}(q)|$。\n\n固定 $k$ 后，若两个模式对每个 $n\\ge k$ 的计数都相同，就称它们 Wilf 等价。对每个 $k\\ge4$，是否恰有八个 Wilf 等价类？记补模式为 $(q^c)_i=5-q_i$，逆序模式为 $(q^r)_i=q_{5-i}$。本题目标是对每个 $k\\ge4$ 及任意 $q,s\\in S_4$ 都成立的下述等价关系。\n$$\n\\bigl(\\forall n\\ge k,\\ a(n,k;q)=a(n,k;s)\\bigr)\n\\quad\\Longleftrightarrow\\quad\ns\\in\\{q,q^c,q^r,(q^r)^c\\}.\n$$",
+      "title": "长度为四的模式在置换旋转规避下的 Wilf 类（Eğecioğlu–Gaiser–Yin，开放问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071251-1597-EgeciogluGaiserYinRotationWilfClasses",
+  "review_scope": {
+    "boundary_cases": "At n = k the avoider set checks all n positive rotations but counts linear permutations. At k = 4 the four rotations start with the identity. The orbit is a set, so coincident symmetry images are counted once.",
+    "correspondence": {
+      "conclusion": "The conclusion is the biconditional that equal counts for every n at least k hold exactly when s is q, its complement, its reverse, or the complement of its reverse.",
+      "correspondence": "For q.Perm [1,2,3,4], the Lean occurrence predicate chooses strictly increasing values for ranks 1 through 4 and places q.map values as a subsequence. List.rotate i for i less than k is the paper list p^(1) through p^(k).",
+      "definitions": "The source uses permutations of {1,...,n}, subsequences preserving relative order, rotations p^(i), patterns q in S_4, the set S_n^(k)(q), and a(n,k;q) as its cardinality.",
+      "hypotheses": "Each k is a positive integer at least four, each compared n is an integer at least k, and each of the two patterns is a permutation of the ranks one through four.",
+      "reviewer": "site-review-jekqoSH6V5mqzWrZQCY8bgqQkFOBTgob7rx50pigFnE",
+      "scope": "Question 6.1 concerns a common length-four pattern across the first k positive rotations. The distinct enumeration of rotational four-chains in Question 6.2 uses four position-specific patterns and falls outside this target.",
+      "source_statement": "The frozen README restates Open Question 6.1 from arXiv:2607.20750v1, p. 18, with the positive-rotation definitions of section 1 and the complement and reversal invariance of Theorem 2.5."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite list permutations, list rotation, sublists, and natural set cardinality. The pinned upstream theorem is a separate proof dependency. The paper’s Theorem 2.5 and Table 1 justify the orbit reformulation.",
+    "domains": "The paper domain is n,k in the positive integers with k at most n and patterns in S_4. The Lean domain is Nat with q and s constrained by Perm to [1,2,3,4], which is equivalent under the stated lower bound.",
+    "nonvacuity": "For every admitted q the permutation hypothesis forces four distinct ranks, so foldr max is 4 and the increasing-value witness expresses an actual four-term subsequence. The permutation predicate makes the counted set finite.",
+    "preparer": "site-publication-42bdedc0ca0b54e6cf170e4731fe39d17297300c",
+    "reviewer": "site-review-jekqoSH6V5mqzWrZQCY8bgqQkFOBTgob7rx50pigFnE",
+    "source_sha256": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84",
+    "target_digest": "35eb39ed8433c7c60a372b11c72c902fe299600ff25c9793d285f1d30eb4fc1b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ömer Eğecioğlu",
+      "Collier Gaiser",
+      "Mei Yin"
+    ],
+    "locator": "arXiv:2607.20750v1, Section 6, Open Question 6.1, p. 18, immediately after Table 1.",
+    "path": "README.md",
+    "prior_credit": "Eğecioğlu, Gaiser and Yin prove that complement and reversal preserve the counts in Theorem 2.5. Together with Table 1 this gives the eight classes for k = 2 and k = 3. They pose the classification for every k ≥ 4 in Open Question 6.1. The cited TrureTuring declaration proves that classification.",
+    "revision": "42bdedc0ca0b54e6cf170e4731fe39d17297300c",
+    "sha256": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84"
+  },
+  "source_digest": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84",
+  "sources": {
+    "README.md": {
+      "sha256": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The pattern occurs when a strictly increasing choice of its ranks gives a sublist. -/\ndef RotationWilf.occurs (q p : List ℕ) : Prop :=\n  let m := q.foldr max 0\n  ∃ values : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < m → values i < values (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ m → values i ∈ p) ∧\n    (q.map values).Sublist p\n\n/-- The permutations of [n] whose left shifts by 0 through k - 1 all avoid q. -/\ndef RotationWilf.avoiders (n k : ℕ) (q : List ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i < k, ¬ RotationWilf.occurs q (p.rotate i)}\n\ndef RotationWilf.equivalent (k : ℕ) (q s : List ℕ) : Prop :=\n  ∀ n, k ≤ n → (RotationWilf.avoiders n k q).ncard = (RotationWilf.avoiders n k s).ncard\n\ndef RotationWilf.complement (q : List ℕ) : List ℕ :=\n  q.map fun x => 5 - x\n\ndef RotationWilf.orbit (q : List ℕ) : Set (List ℕ) :=\n  {q, RotationWilf.complement q, q.reverse, RotationWilf.complement q.reverse}\n\n/-- Open Question 6.1 in its equivalent complement and reverse orbit formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k, 4 ≤ k → ∀ q s : List ℕ, q.Perm [1, 2, 3, 4] → s.Perm [1, 2, 3, 4] →\n    (RotationWilf.equivalent k q s ↔ s ∈ RotationWilf.orbit q)\n",
+    "state": "preparing",
+    "target_digest": "35eb39ed8433c7c60a372b11c72c902fe299600ff25c9793d285f1d30eb4fc1b"
+  },
+  "target_id": "proposition"
+}
