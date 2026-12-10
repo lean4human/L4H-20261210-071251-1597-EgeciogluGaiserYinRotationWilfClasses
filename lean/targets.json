@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071251-1597-EgeciogluGaiserYinRotationWilfClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ in one-line notation. The $i$th rotation of $p=(p_1,\\ldots,p_n)$ is\n$$\np^{(i)}=(p_i,\\ldots,p_n,p_1,\\ldots,p_{i-1}),\n\\qquad 1\\le i\\le n.\n$$\nA permutation avoids a pattern $q\\in S_4$ if it has no four-term subsequence with the same relative order as $q$. Let $S_n^{(k)}(q)$ consist of the permutations in $S_n$ for which all of $p^{(1)},\\ldots,p^{(k)}$ avoid $q$. Write $a(n,k;q)=|S_n^{(k)}(q)|$.\n\nFor fixed $k$, two patterns are Wilf-equivalent if their counts agree for every $n\\ge k$. Are there exactly eight Wilf classes for every $k\\ge4$? In terms of the complement $(q^c)_i=5-q_i$ and the reverse $(q^r)_i=q_{5-i}$, the target is the following equivalence for every $k\\ge4$ and every $q,s\\in S_4$.\n$$\n\\bigl(\\forall n\\ge k,\\ a(n,k;q)=a(n,k;s)\\bigr)\n\\quad\\Longleftrightarrow\\quad\ns\\in\\{q,q^c,q^r,(q^r)^c\\}.\n$$",
+          "title": "Wilf classes for rotation avoidance of length-four patterns (Eğecioğlu–Gaiser–Yin, Open Question 6.1)",
+          "value": "The classification determines which length-four patterns have identical avoidance counts across all permutation sizes for any fixed number of rotations k ≥ 4. It extends the paper’s classification for two and three rotations."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的所有置换，用单行记法表示。置换 $p=(p_1,\\ldots,p_n)$ 的第 $i$ 次旋转定义为\n$$\np^{(i)}=(p_i,\\ldots,p_n,p_1,\\ldots,p_{i-1}),\n\\qquad 1\\le i\\le n.\n$$\n若置换中没有与模式 $q\\in S_4$ 相对大小顺序相同的四项子序列，就称该置换规避 $q$。设 $S_n^{(k)}(q)$ 为 $S_n$ 中满足 $p^{(1)},\\ldots,p^{(k)}$ 均规避 $q$ 的置换集合，记 $a(n,k;q)=|S_n^{(k)}(q)|$。\n\n固定 $k$ 后，若两个模式对每个 $n\\ge k$ 的计数都相同，就称它们 Wilf 等价。对每个 $k\\ge4$，是否恰有八个 Wilf 等价类？记补模式为 $(q^c)_i=5-q_i$，逆序模式为 $(q^r)_i=q_{5-i}$。本题目标是对每个 $k\\ge4$ 及任意 $q,s\\in S_4$ 都成立的下述等价关系。\n$$\n\\bigl(\\forall n\\ge k,\\ a(n,k;q)=a(n,k;s)\\bigr)\n\\quad\\Longleftrightarrow\\quad\ns\\in\\{q,q^c,q^r,(q^r)^c\\}.\n$$",
+          "title": "长度为四的模式在置换旋转规避下的 Wilf 类（Eğecioğlu–Gaiser–Yin，开放问题 6.1）",
+          "value": "该分类确定固定任意 k ≥ 4 时，哪些长度为四的模式对所有置换长度 n ≥ k 都有相同的旋转规避计数，并将论文中两次和三次旋转的分类推广到任意这样的 k。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ömer Eğecioğlu",
+          "Collier Gaiser",
+          "Mei Yin"
+        ],
+        "locator": "arXiv:2607.20750v1, Section 6, Open Question 6.1, p. 18, immediately after Table 1.",
+        "path": "README.md",
+        "prior_credit": "Eğecioğlu, Gaiser and Yin prove that complement and reversal preserve the counts in Theorem 2.5. Together with Table 1 this gives the eight classes for k = 2 and k = 3. They pose the classification for every k ≥ 4 in Open Question 6.1. The cited TrureTuring declaration proves that classification.",
+        "revision": "42bdedc0ca0b54e6cf170e4731fe39d17297300c",
+        "sha256": "d143523bf3ec32823a94cb28e8513ebaaac9004f2492a00eb0ed389b8f9dcb84"
+      },
+      "state": "preparing",
+      "target_digest": "35eb39ed8433c7c60a372b11c72c902fe299600ff25c9793d285f1d30eb4fc1b"
+    }
+  }
 }
